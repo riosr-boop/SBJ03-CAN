@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAN — Modal Verb Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #1a56db;
+    --blue-light: #3b82f6;
+    --accent: #f59e0b;
+    --red: #ef4444;
+    --green: #10b981;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-400: #9ca3af;
+    --gray-600: #4b5563;
+    --gray-800: #1f2937;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #ffffff;
+    color: var(--gray-800);
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 80px 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(26,86,219,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(245,158,11,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(26,86,219,0.3);
+    border: 1px solid rgba(59,130,246,0.4);
+    color: #93c5fd;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(60px, 12vw, 120px);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+  .hero h1 span {
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 18px;
+    color: #93c5fd;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* NAV PILLS */
+  .nav-pills {
+    background: white;
+    border-bottom: 1px solid var(--gray-200);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .nav-pills-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav-pills a {
+    display: block;
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-400);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .nav-pills a:hover, .nav-pills a.active {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 60px 0 0;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .section-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .icon-blue { background: #dbeafe; }
+  .icon-red { background: #fee2e2; }
+  .icon-green { background: #d1fae5; }
+  .icon-amber { background: #fef3c7; }
+  .icon-purple { background: #ede9fe; }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .section-header .subtitle {
+    font-size: 14px;
+    color: var(--gray-400);
+    font-weight: 400;
+  }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-left: 4px solid var(--blue);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .formula-box.red { border-left-color: var(--red); }
+  .formula-box.green { border-left-color: var(--green); }
+  .formula-box.amber { border-left-color: var(--accent); }
+  .formula-box.purple { border-left-color: #8b5cf6; }
+
+  .formula-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+  }
+  .formula {
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    color: var(--navy);
+    font-weight: 500;
+  }
+  .formula .can { color: var(--blue); font-weight: 700; }
+  .formula .cant { color: var(--red); font-weight: 700; }
+  .formula .bracket { color: var(--gray-400); }
+
+  /* USES GRID */
+  .uses-intro {
+    font-size: 16px;
+    color: var(--gray-600);
+    margin-bottom: 28px;
+    line-height: 1.8;
+  }
+
+  /* EXAMPLES TABLE */
+  .examples-grid {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .example-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: start;
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 16px 20px;
+    transition: all 0.2s;
+  }
+  .example-card:hover {
+    border-color: var(--blue-light);
+    box-shadow: 0 4px 16px rgba(26,86,219,0.08);
+    transform: translateX(4px);
+  }
+  .example-card.neg:hover { border-color: var(--red); box-shadow: 0 4px 16px rgba(239,68,68,0.08); }
+  .example-num {
+    width: 28px; height: 28px;
+    background: var(--blue);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .example-num.red { background: var(--red); }
+  .example-num.green { background: var(--green); }
+  .example-num.amber { background: var(--accent); }
+  .example-num.purple { background: #8b5cf6; }
+
+  .example-en {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--gray-800);
+    margin-bottom: 2px;
+  }
+  .example-en .highlight-can { color: var(--blue); font-weight: 700; }
+  .example-en .highlight-cant { color: var(--red); font-weight: 700; }
+  .example-en .highlight-q { color: #8b5cf6; font-weight: 700; }
+  .example-context {
+    font-size: 13px;
+    color: var(--gray-400);
+    font-style: italic;
+  }
+
+  /* USES TAGS */
+  .use-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .use-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    color: var(--gray-600);
+  }
+  .use-tag .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-blue { background: var(--blue); }
+  .dot-green { background: var(--green); }
+  .dot-amber { background: var(--accent); }
+  .dot-purple { background: #8b5cf6; }
+
+  /* Q&A TABLE */
+  .qa-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .qa-table th {
+    background: var(--navy);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    text-align: left;
+  }
+  .qa-table td {
+    padding: 14px 20px;
+    font-size: 15px;
+    border-top: 1px solid var(--gray-100);
+    vertical-align: top;
+  }
+  .qa-table tr:hover td { background: var(--gray-50); }
+  .qa-table .cell-q { color: #8b5cf6; font-weight: 500; }
+  .qa-table .cell-yes { color: var(--green); font-weight: 600; }
+  .qa-table .cell-no { color: var(--red); font-weight: 600; }
+  .qa-table .cell-ctx { color: var(--gray-400); font-size: 13px; font-style: italic; }
+
+  /* CONTRACTION BOX */
+  .contraction-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 600px) {
+    .contraction-grid { grid-template-columns: 1fr; }
+  }
+  .contraction-card {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .contraction-card:hover {
+    border-color: var(--red);
+    box-shadow: 0 8px 24px rgba(239,68,68,0.1);
+    transform: translateY(-2px);
+  }
+  .contraction-full {
+    font-size: 15px;
+    color: var(--gray-400);
+    margin-bottom: 6px;
+    text-decoration: line-through;
+    font-style: italic;
+  }
+  .contraction-arrow { color: var(--gray-300); font-size: 18px; margin-bottom: 6px; }
+  .contraction-short {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--red);
+  }
+  .contraction-note {
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--gray-100);
+    margin: 8px 0 0;
+  }
+
+  /* ===================== EXERCISES ===================== */
+  .exercises-section {
+    padding: 60px 0 0;
+  }
+  .exercises-header {
+    background: var(--navy);
+    color: white;
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .exercises-header::before {
+    content: '✏️';
+    position: absolute;
+    right: 30px; top: 20px;
+    font-size: 80px;
+    opacity: 0.15;
+  }
+  .exercises-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .exercises-header p {
+    color: #93c5fd;
+    font-size: 15px;
+  }
+
+  /* SCORE BAR */
+  .score-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 16px 24px;
+    margin-bottom: 32px;
+  }
+  .score-label { font-size: 14px; font-weight: 600; color: var(--gray-600); }
+  .score-value { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--navy); }
+  .score-fraction { font-size: 14px; color: var(--gray-400); margin-left: 4px; }
+
+  /* EXERCISE TABS */
+  .ex-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .ex-tab {
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--gray-200);
+    background: white;
+    color: var(--gray-400);
+    transition: all 0.2s;
+  }
+  .ex-tab:hover, .ex-tab.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white;
+  }
+
+  /* EXERCISE PANELS */
+  .ex-panel { display: none; }
+  .ex-panel.active { display: block; }
+
+  /* MCQ */
+  .mcq-item {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+  .mcq-item.correct { border-color: var(--green); background: #f0fdf4; }
+  .mcq-item.wrong { border-color: var(--red); background: #fef2f2; }
+
+  .mcq-q {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--gray-800);
+    margin-bottom: 16px;
+  }
+  .mcq-q em { color: var(--gray-400); font-style: normal; font-size: 13px; }
+  .mcq-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 500px) { .mcq-options { grid-template-columns: 1fr; } }
+  .mcq-option {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--gray-200);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    background: white;
+    transition: all 0.15s;
+    text-align: left;
+  }
+  .mcq-option:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); background: #eff6ff; }
+  .mcq-option.selected-correct { border-color: var(--green); background: #d1fae5; color: #065f46; }
+  .mcq-option.selected-wrong { border-color: var(--red); background: #fee2e2; color: #991b1b; }
+  .mcq-option.show-correct { border-color: var(--green); background: #d1fae5; color: #065f46; }
+  .mcq-feedback {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: none;
+  }
+  .mcq-feedback.correct { display: block; background: #d1fae5; color: #065f46; }
+  .mcq-feedback.wrong { display: block; background: #fee2e2; color: #991b1b; }
+
+  /* FILL IN BLANKS */
+  .fill-item {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+  .fill-item.correct { border-color: var(--green); }
+  .fill-item.wrong { border-color: var(--red); }
+
+  .fill-sentence {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--gray-800);
+    margin-bottom: 12px;
+    line-height: 2;
+  }
+  .fill-input {
+    border: 2px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    color: var(--blue);
+    width: 140px;
+    outline: none;
+    transition: border-color 0.2s;
+    text-align: center;
+  }
+  .fill-input:focus { border-color: var(--blue); }
+  .fill-input.correct { border-color: var(--green); background: #f0fdf4; color: #065f46; }
+  .fill-input.wrong { border-color: var(--red); background: #fef2f2; color: #991b1b; }
+  .fill-hint { font-size: 13px; color: var(--gray-400); margin-top: 4px; font-style: italic; }
+  .fill-check-btn {
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.2s;
+  }
+  .fill-check-btn:hover { background: var(--navy); }
+
+  /* TRANSFORM */
+  .transform-item {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .transform-instruction {
+    display: inline-block;
+    background: #ede9fe;
+    color: #5b21b6;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    margin-bottom: 12px;
+  }
+  .transform-original {
+    font-size: 16px;
+    color: var(--gray-600);
+    margin-bottom: 12px;
+  }
+  .transform-input {
+    width: 100%;
+    border: 2px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--gray-800);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .transform-input:focus { border-color: var(--blue); }
+  .transform-input.correct { border-color: var(--green); background: #f0fdf4; }
+  .transform-input.wrong { border-color: var(--red); background: #fef2f2; }
+  .transform-answer-reveal {
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 600;
+    margin-top: 8px;
+    display: none;
+  }
+
+  /* CHECK ALL BUTTON */
+  .check-all-btn {
+    display: block;
+    width: 100%;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .check-all-btn:hover { background: var(--navy); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(26,86,219,0.25); }
+
+  .reset-btn {
+    display: block;
+    width: 100%;
+    background: white;
+    color: var(--gray-600);
+    border: 1px solid var(--gray-200);
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { background: var(--gray-50); }
+
+  /* RESULT BANNER */
+  .result-banner {
+    border-radius: 14px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-top: 20px;
+    display: none;
+  }
+  .result-banner.show { display: block; }
+  .result-banner.great { background: #d1fae5; color: #065f46; }
+  .result-banner.ok { background: #fef3c7; color: #92400e; }
+  .result-banner.try-again { background: #fee2e2; color: #991b1b; }
+  .result-banner h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 4px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero-inner, .main, .nav-pills-inner { padding-left: 20px; padding-right: 20px; }
+    .hero h1 { font-size: 72px; }
+    .section-header h2 { font-size: 24px; }
+  }
+
+  /* SCROLL ANIMATION */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.5s forwards;
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section { animation: fadeIn 0.6s ease both; }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Modal Verb · Grammar Guide</div>
+    <h1>CAN<span>.</span></h1>
+    <p class="hero-desc">Master the most versatile modal verb in English — ability, permission, requests, and more.</p>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-pills">
+  <div class="nav-pills-inner">
+    <a href="#uses" class="active">Uses</a>
+    <a href="#affirmative">Affirmative</a>
+    <a href="#negative">Negative</a>
+    <a href="#contraction">Contracted Form</a>
+    <a href="#questions">Questions</a>
+    <a href="#shortanswers">Short Answers</a>
+    <a href="#exercises">Exercises</a>
+  </div>
+</nav>
+
+<div class="main">
+
+  <!-- USES -->
+  <div class="section" id="uses">
+    <div class="section-header">
+      <div class="section-icon icon-blue">💡</div>
+      <div>
+        <h2>What is CAN used for?</h2>
+        <div class="subtitle">Main functions and meanings</div>
+      </div>
+    </div>
+    <p class="uses-intro">
+      <strong>CAN</strong> is a modal auxiliary verb. It is followed by the base form of the main verb (infinitive without <em>to</em>). It is used to express:
+    </p>
+    <div class="use-tags">
+      <div class="use-tag"><div class="dot dot-blue"></div>Ability or skill</div>
+      <div class="use-tag"><div class="dot dot-green"></div>Permission</div>
+      <div class="use-tag"><div class="dot dot-amber"></div>Requests</div>
+      <div class="use-tag"><div class="dot dot-purple"></div>Possibility</div>
+    </div>
+    <div class="examples-grid">
+      <div class="example-card">
+        <div class="example-num">1</div>
+        <div>
+          <div class="example-en">She <span class="highlight-can">can</span> speak three languages.</div>
+          <div class="example-context">🔵 Ability — she has the skill</div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-num">2</div>
+        <div>
+          <div class="example-en">You <span class="highlight-can">can</span> use my phone.</div>
+          <div class="example-context">🟢 Permission — it's allowed</div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-num">3</div>
+        <div>
+          <div class="example-en"><span class="highlight-can">Can</span> you help me with this?</div>
+          <div class="example-context">🟡 Request — asking for help</div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-num">4</div>
+        <div>
+          <div class="example-en">It <span class="highlight-can">can</span> get very cold in winter here.</div>
+          <div class="example-context">🟣 Possibility — it sometimes happens</div>
+        </div>
+      </div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">Key Rule</div>
+      <div class="formula"><span class="can">CAN</span> <span class="bracket">+</span> base verb (no 'to')  ✓ &nbsp; <span style="color:#ef4444">can to go</span>  ✗</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- AFFIRMATIVE -->
+  <div class="section" id="affirmative">
+    <div class="section-header">
+      <div class="section-icon icon-blue">✅</div>
+      <div>
+        <h2>Affirmative</h2>
+        <div class="subtitle">Positive statements with CAN</div>
+      </div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-label">Structure</div>
+      <div class="formula"><span class="bracket">Subject</span> + <span class="can">CAN</span> + <span class="bracket">base verb</span> + <span class="bracket">...</span></div>
+    </div>
+    <p class="uses-intro" style="margin-bottom:20px;">Note: <strong>CAN does not change</strong> with the subject — no -s, no conjugation.</p>
+    <div class="examples-grid">
+      <div class="example-card">
+        <div class="example-num">1</div>
+        <div>
+          <div class="example-en">I <span class="highlight-can">can</span> swim very fast.</div>
+          <div class="example-context">Physical ability</div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-num">2</div>
+        <div>
+          <div class="example-en">He <span class="highlight-can">can</span> play the piano beautifully.</div>
+          <div class="example-context">Learned skill</div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-num">3</div>
+        <div>
+          <div class="example-en">They <span class="highlight-can">can</span> start the project tomorrow.</div>
+          <div class="example-context">Permission given</div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-num">4</div>
+        <div>
+          <div class="example-en">We <span class="highlight-can">can</span> see the mountains from here.</div>
+          <div class="example-context">Perception / possibility</div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-num">5</div>
+        <div>
+          <div class="example-en">My dog <span class="highlight-can">can</span> understand simple commands.</div>
+          <div class="example-context">Natural ability</div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-num">6</div>
+        <div>
+          <div class="example-en">She <span class="highlight-can">can</span> solve complex math problems in her head.</div>
+          <div class="example-context">Mental ability</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- NEGATIVE -->
+  <div class="section" id="negative">
+    <div class="section-header">
+      <div class="section-icon icon-red">❌</div>
+      <div>
+        <h2>Negative</h2>
+        <div class="subtitle">Expressing inability or prohibition</div>
+      </div>
+    </div>
+    <div class="formula-box red">
+      <div class="formula-label">Structure (Full form)</div>
+      <div class="formula"><span class="bracket">Subject</span> + <span class="cant">CANNOT</span> + <span class="bracket">base verb</span> + <span class="bracket">...</span></div>
+    </div>
+    <div class="formula-box red">
+      <div class="formula-label">Structure (Contracted)</div>
+      <div class="formula"><span class="bracket">Subject</span> + <span class="cant">CAN'T</span> + <span class="bracket">base verb</span> + <span class="bracket">...</span></div>
+    </div>
+    <p class="uses-intro" style="margin-bottom:20px;">⚠️ <strong>CANNOT</strong> is always written as <strong>one word</strong> — never "can not" in standard grammar.</p>
+    <div class="examples-grid">
+      <div class="example-card neg">
+        <div class="example-num red">1</div>
+        <div>
+          <div class="example-en">I <span class="highlight-cant">cannot</span> attend the meeting today.</div>
+          <div class="example-context">Inability — formal register</div>
+        </div>
+      </div>
+      <div class="example-card neg">
+        <div class="example-num red">2</div>
+        <div>
+          <div class="example-en">He <span class="highlight-cant">can't</span> ride a bicycle.</div>
+          <div class="example-context">Lack of skill — informal</div>
+        </div>
+      </div>
+      <div class="example-card neg">
+        <div class="example-num red">3</div>
+        <div>
+          <div class="example-en">You <span class="highlight-cant">cannot</span> park here.</div>
+          <div class="example-context">Prohibition</div>
+        </div>
+      </div>
+      <div class="example-card neg">
+        <div class="example-num red">4</div>
+        <div>
+          <div class="example-en">She <span class="highlight-cant">can't</span> speak Arabic yet, but she's learning.</div>
+          <div class="example-context">Current inability</div>
+        </div>
+      </div>
+      <div class="example-card neg">
+        <div class="example-num red">5</div>
+        <div>
+          <div class="example-en">We <span class="highlight-cant">cannot</span> guarantee a refund after 30 days.</div>
+          <div class="example-context">Formal / official restriction</div>
+        </div>
+      </div>
+      <div class="example-card neg">
+        <div class="example-num red">6</div>
+        <div>
+          <div class="example-en">This app <span class="highlight-cant">can't</span> run on older phones.</div>
+          <div class="example-context">Technical limitation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CONTRACTION -->
+  <div class="section" id="contraction">
+    <div class="section-header">
+      <div class="section-icon icon-red">✂️</div>
+      <div>
+        <h2>Contracted Form</h2>
+        <div class="subtitle">CAN'T — when and how to use it</div>
+      </div>
+    </div>
+    <p class="uses-intro">The contraction <strong>CAN'T</strong> is the shortened form of <strong>CANNOT</strong>. It is used in:</p>
+    <div class="contraction-grid">
+      <div class="contraction-card">
+        <div class="contraction-full">cannot</div>
+        <div class="contraction-arrow">↓</div>
+        <div class="contraction-short">can't</div>
+        <div class="contraction-note">Spoken English &amp; informal writing</div>
+      </div>
+      <div class="contraction-card">
+        <div class="contraction-full">can not</div>
+        <div class="contraction-arrow">✗</div>
+        <div class="contraction-short" style="font-size:18px;color:#9ca3af">can not</div>
+        <div class="contraction-note">Rarely used — only for emphasis</div>
+      </div>
+      <div class="contraction-card">
+        <div class="contraction-full">cannot</div>
+        <div class="contraction-arrow">✓</div>
+        <div class="contraction-short" style="font-size:18px;color:#1a56db">cannot</div>
+        <div class="contraction-note">Formal writing &amp; official contexts</div>
+      </div>
+    </div>
+    <div class="examples-grid">
+      <div class="example-card neg">
+        <div class="example-num red">1</div>
+        <div>
+          <div class="example-en">Sorry, I <span class="highlight-cant">can't</span> make it tonight.</div>
+          <div class="example-context">Spoken / text message</div>
+        </div>
+      </div>
+      <div class="example-card neg">
+        <div class="example-num red">2</div>
+        <div>
+          <div class="example-en">We <span class="highlight-cant">cannot</span> process your request at this time.</div>
+          <div class="example-context">Formal / written notice</div>
+        </div>
+      </div>
+      <div class="example-card neg">
+        <div class="example-num red">3</div>
+        <div>
+          <div class="example-en">I <span class="highlight-cant">can not</span> believe you just said that!</div>
+          <div class="example-context">Emphasis — strong emotion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- QUESTIONS -->
+  <div class="section" id="questions">
+    <div class="section-header">
+      <div class="section-icon icon-purple">❓</div>
+      <div>
+        <h2>Questions</h2>
+        <div class="subtitle">Forming questions with CAN</div>
+      </div>
+    </div>
+    <div class="formula-box purple">
+      <div class="formula-label">Yes/No Question</div>
+      <div class="formula"><span style="color:#8b5cf6;font-weight:700">CAN</span> + <span class="bracket">Subject</span> + <span class="bracket">base verb</span> + <span class="bracket">...?</span></div>
+    </div>
+    <div class="formula-box purple">
+      <div class="formula-label">Wh- Question</div>
+      <div class="formula"><span class="bracket">Wh-word</span> + <span style="color:#8b5cf6;font-weight:700">CAN</span> + <span class="bracket">Subject</span> + <span class="bracket">base verb</span> + <span class="bracket">...?</span></div>
+    </div>
+    <div class="examples-grid">
+      <div class="example-card">
+        <div class="example-num purple">1</div>
+        <div>
+          <div class="example-en"><span class="highlight-q">Can</span> you drive a car?</div>
+          <div class="example-context">Yes/No — asking about ability</div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-num purple">2</div>
+        <div>
+          <div class="example-en"><span class="highlight-q">Can</span> I open the window?</div>
+          <div class="example-context">Yes/No — asking for permission</div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-num purple">3</div>
+        <div>
+          <div class="example-en"><span class="highlight-q">Can</span> she come with us?</div>
+          <div class="example-context">Yes/No — asking about possibility</div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-num purple">4</div>
+        <div>
+          <div class="example-en">Where <span class="highlight-q">can</span> I find a pharmacy?</div>
+          <div class="example-context">Wh- question — location</div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-num purple">5</div>
+        <div>
+          <div class="example-en">What <span class="highlight-q">can</span> we do to help?</div>
+          <div class="example-context">Wh- question — actions</div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-num purple">6</div>
+        <div>
+          <div class="example-en">How many languages <span class="highlight-q">can</span> he speak?</div>
+          <div class="example-context">Wh- question — quantity</div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-num purple">7</div>
+        <div>
+          <div class="example-en">Who <span class="highlight-q">can</span> fix this problem?</div>
+          <div class="example-context">Wh- question — person</div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-num purple">8</div>
+        <div>
+          <div class="example-en">When <span class="highlight-q">can</span> you deliver the package?</div>
+          <div class="example-context">Wh- question — time</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SHORT ANSWERS -->
+  <div class="section" id="shortanswers">
+    <div class="section-header">
+      <div class="section-icon icon-green">💬</div>
+      <div>
+        <h2>Short Answers</h2>
+        <div class="subtitle">How to respond to CAN questions</div>
+      </div>
+    </div>
+    <div class="formula-box green">
+      <div class="formula-label">Positive Short Answer</div>
+      <div class="formula">Yes, <span class="bracket">Subject</span> + <span style="color:#10b981;font-weight:700">CAN</span>.</div>
+    </div>
+    <div class="formula-box red">
+      <div class="formula-label">Negative Short Answer</div>
+      <div class="formula">No, <span class="bracket">Subject</span> + <span class="cant">CAN'T / CANNOT</span>.</div>
+    </div>
+    <table class="qa-table">
+      <thead>
+        <tr>
+          <th>Question</th>
+          <th>Yes</th>
+          <th>No</th>
+          <th>Context</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cell-q">Can you swim?</td>
+          <td class="cell-yes">Yes, I can.</td>
+          <td class="cell-no">No, I can't.</td>
+          <td class="cell-ctx">Ability</td>
+        </tr>
+        <tr>
+          <td class="cell-q">Can she drive?</td>
+          <td class="cell-yes">Yes, she can.</td>
+          <td class="cell-no">No, she can't.</td>
+          <td class="cell-ctx">Ability</td>
+        </tr>
+        <tr>
+          <td class="cell-q">Can we leave early?</td>
+          <td class="cell-yes">Yes, you can.</td>
+          <td class="cell-no">No, you can't.</td>
+          <td class="cell-ctx">Permission</td>
+        </tr>
+        <tr>
+          <td class="cell-q">Can they play today?</td>
+          <td class="cell-yes">Yes, they can.</td>
+          <td class="cell-no">No, they can't.</td>
+          <td class="cell-ctx">Permission</td>
+        </tr>
+        <tr>
+          <td class="cell-q">Can he fix it?</td>
+          <td class="cell-yes">Yes, he can.</td>
+          <td class="cell-no">No, he can't.</td>
+          <td class="cell-ctx">Ability</td>
+        </tr>
+        <tr>
+          <td class="cell-q">Can I use your pen?</td>
+          <td class="cell-yes">Yes, you can.</td>
+          <td class="cell-no">No, you can't.</td>
+          <td class="cell-ctx">Request</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="formula-box amber">
+      <div class="formula-label">⚠️ Important</div>
+      <div class="formula" style="font-size:14px;color:#92400e;font-family:'DM Sans',sans-serif;font-weight:400;">Never use <strong>CAN</strong> alone in a short answer. Always add the subject:<br>
+      ✓ <em>"Yes, I can."</em>&nbsp;&nbsp; ✗ <em>"Yes, can."</em></div>
+    </div>
+  </div>
+
+  <!-- EXERCISES -->
+  <div class="exercises-section" id="exercises">
+    <div class="exercises-header">
+      <h2>Practice Exercises</h2>
+      <p>Test your understanding of CAN with these interactive exercises</p>
+    </div>
+
+    <div class="score-bar">
+      <div class="score-label">Your Score</div>
+      <div><span class="score-value" id="totalScore">0</span><span class="score-fraction" id="totalFraction">/ 0 correct</span></div>
+    </div>
+
+    <!-- TABS -->
+    <div class="ex-tabs">
+      <button class="ex-tab active" onclick="switchTab('mcq', this)">Multiple Choice</button>
+      <button class="ex-tab" onclick="switchTab('fill', this)">Fill in the Blank</button>
+      <button class="ex-tab" onclick="switchTab('transform', this)">Transform</button>
+    </div>
+
+    <!-- MCQ -->
+    <div class="ex-panel active" id="panel-mcq">
+
+      <div class="mcq-item" data-correct="B">
+        <div class="mcq-q">1. She _____ speak French and Italian fluently. <em>(ability)</em></div>
+        <div class="mcq-options">
+          <button class="mcq-option" data-val="A">cans</button>
+          <button class="mcq-option" data-val="B">can</button>
+          <button class="mcq-option" data-val="C">can to</button>
+          <button class="mcq-option" data-val="D">is can</button>
+        </div>
+        <div class="mcq-feedback"></div>
+      </div>
+
+      <div class="mcq-item" data-correct="A">
+        <div class="mcq-q">2. _____ you help me carry these bags? <em>(request)</em></div>
+        <div class="mcq-options">
+          <button class="mcq-option" data-val="A">Can</button>
+          <button class="mcq-option" data-val="B">Cans</button>
+          <button class="mcq-option" data-val="C">Do can</button>
+          <button class="mcq-option" data-val="D">Are can</button>
+        </div>
+        <div class="mcq-feedback"></div>
+      </div>
+
+      <div class="mcq-item" data-correct="C">
+        <div class="mcq-q">3. You _____ use your phone during the exam. <em>(prohibition)</em></div>
+        <div class="mcq-options">
+          <button class="mcq-option" data-val="A">can</button>
+          <button class="mcq-option" data-val="B">cans not</button>
+          <button class="mcq-option" data-val="C">cannot</button>
+          <button class="mcq-option" data-val="D">not can</button>
+        </div>
+        <div class="mcq-feedback"></div>
+      </div>
+
+      <div class="mcq-item" data-correct="D">
+        <div class="mcq-q">4. "Can he play the guitar?" — "Yes, _____ ."</div>
+        <div class="mcq-options">
+          <button class="mcq-option" data-val="A">yes he</button>
+          <button class="mcq-option" data-val="B">can he</button>
+          <button class="mcq-option" data-val="C">he is</button>
+          <button class="mcq-option" data-val="D">he can</button>
+        </div>
+        <div class="mcq-feedback"></div>
+      </div>
+
+      <div class="mcq-item" data-correct="B">
+        <div class="mcq-q">5. It _____ get very hot in the desert in summer. <em>(possibility)</em></div>
+        <div class="mcq-options">
+          <button class="mcq-option" data-val="A">cans</button>
+          <button class="mcq-option" data-val="B">can</button>
+          <button class="mcq-option" data-val="C">can to</button>
+          <button class="mcq-option" data-val="D">are can</button>
+        </div>
+        <div class="mcq-feedback"></div>
+      </div>
+
+      <div class="mcq-item" data-correct="A">
+        <div class="mcq-q">6. "Can they come to the party?" — "No, _____ ."</div>
+        <div class="mcq-options">
+          <button class="mcq-option" data-val="A">they can't</button>
+          <button class="mcq-option" data-val="B">can't they</button>
+          <button class="mcq-option" data-val="C">no can</button>
+          <button class="mcq-option" data-val="D">they no can</button>
+        </div>
+        <div class="mcq-feedback"></div>
+      </div>
+
+      <button class="check-all-btn" onclick="checkMCQ()">Check Answers</button>
+      <button class="reset-btn" onclick="resetMCQ()">Reset</button>
+      <div class="result-banner" id="mcq-result"></div>
+    </div>
+
+    <!-- FILL IN -->
+    <div class="ex-panel" id="panel-fill">
+
+      <div class="fill-item" data-answer="can" data-alt="">
+        <div class="fill-sentence">1. My brother <input type="text" class="fill-input" placeholder="___"> cook pasta very well.</div>
+        <div class="fill-hint">Hint: affirmative — ability</div>
+      </div>
+
+      <div class="fill-item" data-answer="can't" data-alt="cannot">
+        <div class="fill-sentence">2. I <input type="text" class="fill-input" placeholder="___"> find my keys anywhere!</div>
+        <div class="fill-hint">Hint: negative — inability (use contraction)</div>
+      </div>
+
+      <div class="fill-item" data-answer="Can" data-alt="">
+        <div class="fill-sentence">3. <input type="text" class="fill-input" placeholder="___"> you hear that noise?</div>
+        <div class="fill-hint">Hint: question — perception</div>
+      </div>
+
+      <div class="fill-item" data-answer="can" data-alt="">
+        <div class="fill-sentence">4. "Can Maria join us?" — "Yes, she <input type="text" class="fill-input" placeholder="___">."</div>
+        <div class="fill-hint">Hint: short answer — positive</div>
+      </div>
+
+      <div class="fill-item" data-answer="cannot" data-alt="can't">
+        <div class="fill-sentence">5. Passengers <input type="text" class="fill-input" placeholder="___"> bring liquids over 100ml on board.</div>
+        <div class="fill-hint">Hint: prohibition — formal rule</div>
+      </div>
+
+      <div class="fill-item" data-answer="can" data-alt="">
+        <div class="fill-sentence">6. Dolphins <input type="text" class="fill-input" placeholder="___"> communicate using sounds.</div>
+        <div class="fill-hint">Hint: natural ability</div>
+      </div>
+
+      <div class="fill-item" data-answer="can't" data-alt="cannot">
+        <div class="fill-sentence">7. She <input type="text" class="fill-input" placeholder="___"> be serious — that's hilarious!</div>
+        <div class="fill-hint">Hint: disbelief / impossibility</div>
+      </div>
+
+      <button class="check-all-btn" onclick="checkFill()">Check Answers</button>
+      <button class="reset-btn" onclick="resetFill()">Reset</button>
+      <div class="result-banner" id="fill-result"></div>
+    </div>
+
+    <!-- TRANSFORM -->
+    <div class="ex-panel" id="panel-transform">
+
+      <div class="transform-item" data-answer="Can you swim?" data-alt="">
+        <div class="transform-instruction">Make a question</div>
+        <div class="transform-original">You can swim.</div>
+        <input type="text" class="transform-input" placeholder="Write the question here...">
+        <div class="transform-answer-reveal"></div>
+      </div>
+
+      <div class="transform-item" data-answer="He cannot drive. / He can't drive." data-alt="he can't drive.|he cannot drive.">
+        <div class="transform-instruction">Make negative</div>
+        <div class="transform-original">He can drive.</div>
+        <input type="text" class="transform-input" placeholder="Write the negative form here...">
+        <div class="transform-answer-reveal"></div>
+      </div>
+
+      <div class="transform-item" data-answer="Yes, they can." data-alt="">
+        <div class="transform-instruction">Short answer (positive)</div>
+        <div class="transform-original">Can they speak English?</div>
+        <input type="text" class="transform-input" placeholder="Write a short positive answer...">
+        <div class="transform-answer-reveal"></div>
+      </div>
+
+      <div class="transform-item" data-answer="Where can she study?" data-alt="">
+        <div class="transform-instruction">Make a Wh- question (where)</div>
+        <div class="transform-original">She can study somewhere.</div>
+        <input type="text" class="transform-input" placeholder="Write the question here...">
+        <div class="transform-answer-reveal"></div>
+      </div>
+
+      <div class="transform-item" data-answer="No, I can't. / No, I cannot." data-alt="no, i can't.|no, i cannot.">
+        <div class="transform-instruction">Short answer (negative)</div>
+        <div class="transform-original">Can you come to the meeting?</div>
+        <input type="text" class="transform-input" placeholder="Write a short negative answer...">
+        <div class="transform-answer-reveal"></div>
+      </div>
+
+      <div class="transform-item" data-answer="We cannot use phones in class. / We can't use phones in class." data-alt="we can't use phones in class.|we cannot use phones in class.">
+        <div class="transform-instruction">Make negative (formal)</div>
+        <div class="transform-original">We can use phones in class.</div>
+        <input type="text" class="transform-input" placeholder="Write the negative form here...">
+        <div class="transform-answer-reveal"></div>
+      </div>
+
+      <button class="check-all-btn" onclick="checkTransform()">Check Answers</button>
+      <button class="reset-btn" onclick="resetTransform()">Reset</button>
+      <div class="result-banner" id="transform-result"></div>
+    </div>
+
+  </div><!-- end exercises -->
+
+</div><!-- end main -->
+
+<script>
+let scores = { mcq: 0, fill: 0, transform: 0 };
+let maxScores = { mcq: 6, fill: 7, transform: 6 };
+
+function updateTotalScore() {
+  const total = scores.mcq + scores.fill + scores.transform;
+  const max = maxScores.mcq + maxScores.fill + maxScores.transform;
+  document.getElementById('totalScore').textContent = total;
+  document.getElementById('totalFraction').textContent = `/ ${max} correct`;
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.ex-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.ex-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+// MCQ
+function checkMCQ() {
+  const items = document.querySelectorAll('#panel-mcq .mcq-item');
+  let correct = 0;
+  items.forEach(item => {
+    const right = item.dataset.correct;
+    const selected = item.querySelector('.mcq-option.selected');
+    const feedback = item.querySelector('.mcq-feedback');
+    const options = item.querySelectorAll('.mcq-option');
+    if (!selected) return;
+    options.forEach(o => {
+      o.disabled = true;
+      if (o.dataset.val === right) o.classList.add('show-correct');
+    });
+    if (selected.dataset.val === right) {
+      selected.classList.add('selected-correct');
+      item.classList.add('correct');
+      feedback.textContent = '✓ Correct!';
+      feedback.className = 'mcq-feedback correct';
+      correct++;
+    } else {
+      selected.classList.add('selected-wrong');
+      item.classList.add('wrong');
+      feedback.textContent = '✗ Incorrect. The correct answer is highlighted in green.';
+      feedback.className = 'mcq-feedback wrong';
+    }
+  });
+  scores.mcq = correct;
+  updateTotalScore();
+  showResult('mcq-result', correct, maxScores.mcq);
+}
+
+document.querySelectorAll('.mcq-option').forEach(btn => {
+  btn.addEventListener('click', function() {
+    if (this.disabled) return;
+    const siblings = this.closest('.mcq-options').querySelectorAll('.mcq-option');
+    siblings.forEach(s => s.classList.remove('selected'));
+    this.classList.add('selected');
+  });
+});
+
+function resetMCQ() {
+  document.querySelectorAll('#panel-mcq .mcq-item').forEach(item => {
+    item.classList.remove('correct','wrong');
+    item.querySelectorAll('.mcq-option').forEach(o => {
+      o.classList.remove('selected','selected-correct','selected-wrong','show-correct');
+      o.disabled = false;
+    });
+    item.querySelector('.mcq-feedback').className = 'mcq-feedback';
+    item.querySelector('.mcq-feedback').textContent = '';
+  });
+  scores.mcq = 0;
+  updateTotalScore();
+  document.getElementById('mcq-result').className = 'result-banner';
+}
+
+// FILL IN
+function normalize(str) {
+  return str.trim().toLowerCase().replace(/[''']/g, "'");
+}
+
+function checkFill() {
+  const items = document.querySelectorAll('#panel-fill .fill-item');
+  let correct = 0;
+  items.forEach(item => {
+    const input = item.querySelector('.fill-input');
+    const answer = normalize(item.dataset.answer);
+    const alt = normalize(item.dataset.alt);
+    const val = normalize(input.value);
+    if (!val) return;
+    if (val === answer || (alt && val === alt)) {
+      input.classList.remove('wrong'); input.classList.add('correct');
+      item.classList.add('correct'); item.classList.remove('wrong');
+      correct++;
+    } else {
+      input.classList.remove('correct'); input.classList.add('wrong');
+      item.classList.add('wrong'); item.classList.remove('correct');
+    }
+    input.disabled = true;
+  });
+  scores.fill = correct;
+  updateTotalScore();
+  showResult('fill-result', correct, maxScores.fill);
+}
+
+function resetFill() {
+  document.querySelectorAll('#panel-fill .fill-item').forEach(item => {
+    const input = item.querySelector('.fill-input');
+    input.value = '';
+    input.classList.remove('correct','wrong');
+    input.disabled = false;
+    item.classList.remove('correct','wrong');
+  });
+  scores.fill = 0;
+  updateTotalScore();
+  document.getElementById('fill-result').className = 'result-banner';
+}
+
+// TRANSFORM
+function checkTransform() {
+  const items = document.querySelectorAll('#panel-transform .transform-item');
+  let correct = 0;
+  items.forEach(item => {
+    const input = item.querySelector('.transform-input');
+    const answer = item.dataset.answer;
+    const alts = item.dataset.alt ? item.dataset.alt.split('|') : [];
+    const val = normalize(input.value);
+    const answers = [normalize(answer), ...alts.map(a => normalize(a))];
+    // flexible check: remove extra spaces, punctuation
+    const cleanVal = val.replace(/[.?!]/g,'').trim();
+    const match = answers.some(a => normalize(a).replace(/[.?!]/g,'').trim() === cleanVal);
+    const reveal = item.querySelector('.transform-answer-reveal');
+    if (match) {
+      input.classList.add('correct'); input.classList.remove('wrong');
+      reveal.textContent = '✓ Correct!';
+      reveal.style.color = 'var(--green)';
+      reveal.style.display = 'block';
+      correct++;
+    } else {
+      input.classList.add('wrong'); input.classList.remove('correct');
+      reveal.textContent = '✗ Answer: ' + answer;
+      reveal.style.color = 'var(--red)';
+      reveal.style.display = 'block';
+    }
+    input.disabled = true;
+  });
+  scores.transform = correct;
+  updateTotalScore();
+  showResult('transform-result', correct, maxScores.transform);
+}
+
+function resetTransform() {
+  document.querySelectorAll('#panel-transform .transform-item').forEach(item => {
+    const input = item.querySelector('.transform-input');
+    input.value = '';
+    input.classList.remove('correct','wrong');
+    input.disabled = false;
+    const reveal = item.querySelector('.transform-answer-reveal');
+    reveal.style.display = 'none';
+    reveal.textContent = '';
+  });
+  scores.transform = 0;
+  updateTotalScore();
+  document.getElementById('transform-result').className = 'result-banner';
+}
+
+function showResult(id, got, max) {
+  const el = document.getElementById(id);
+  const pct = got / max;
+  if (pct === 1) {
+    el.className = 'result-banner show great';
+    el.innerHTML = '<h3>🎉 Perfect Score!</h3><p>Excellent work — you mastered this section!</p>';
+  } else if (pct >= 0.6) {
+    el.className = 'result-banner show ok';
+    el.innerHTML = `<h3>👍 Good job!</h3><p>${got} out of ${max} correct. Review the mistakes and try again.</p>`;
+  } else {
+    el.className = 'result-banner show try-again';
+    el.innerHTML = `<h3>📖 Keep Practising</h3><p>${got} out of ${max} correct. Review the grammar notes above.</p>`;
+  }
+}
+
+// Smooth scroll for nav
+document.querySelectorAll('.nav-pills a').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      const offset = 60;
+      window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-pills a').forEach(l => l.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Update nav on scroll
+window.addEventListener('scroll', () => {
+  const sections = ['uses','affirmative','negative','contraction','questions','shortanswers','exercises'];
+  let current = sections[0];
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 100) current = id;
+  });
+  document.querySelectorAll('.nav-pills a').forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
